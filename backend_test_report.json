@@ -1,0 +1,408 @@
+{
+  "total_tests": 24,
+  "passed_tests": 22,
+  "failed_tests": 2,
+  "success_rate": 91.66666666666666,
+  "test_results": [
+    {
+      "test_name": "API Root",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": {
+        "message": "Dynamic Stories API is running!"
+      },
+      "timestamp": "2025-10-01T04:38:56.418210"
+    },
+    {
+      "test_name": "Get Stories (Empty)",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": [
+        {
+          "title": "Mobile Banking Update",
+          "image_url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80",
+          "description": "Experience our new mobile banking interface with enhanced security features and improved user experience.",
+          "cta_text": "Download App",
+          "cta_url": "https://app.webpe.com/download",
+          "cta_type": "internal",
+          "id": "becf03a5-8232-4e86-94cc-eed9da028101",
+          "created_at": "2025-10-01T04:37:15.262938+00:00",
+          "updated_at": "2025-10-01T04:37:15.262942+00:00"
+        },
+        {
+          "title": "Financial Literacy Resources",
+          "image_url": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "description": "Access our comprehensive financial literacy guide to make better decisions about your student loans and financial future.",
+          "cta_text": "Learn More",
+          "cta_url": "https://example.com/financial-guide",
+          "cta_type": "external",
+          "id": "bb47d6c0-2c54-4117-8b81-9e626a3d7cec",
+          "created_at": "2025-10-01T04:35:17.469574+00:00",
+          "updated_at": "2025-10-01T04:35:17.469578+00:00"
+        },
+        {
+          "title": "New Student Loan Feature",
+          "image_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2026&q=80",
+          "description": "Discover our new instant loan approval system that gets you funded faster than ever before. Apply now and get approved within minutes!",
+          "cta_text": "Apply Now",
+          "cta_url": "/apply",
+          "cta_type": "internal",
+          "id": "dc39fa10-ea45-45d7-b328-74518ea18ef1",
+          "created_at": "2025-10-01T04:35:10.398557+00:00",
+          "updated_at": "2025-10-01T04:35:10.398560+00:00"
+        }
+      ],
+      "timestamp": "2025-10-01T04:38:56.457176"
+    },
+    {
+      "test_name": "Stories Response Format",
+      "success": true,
+      "details": "Returned 3 stories",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.457733"
+    },
+    {
+      "test_name": "Create Valid Story",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": {
+        "title": "Test Story for Fintech Features",
+        "image_url": "https://example.com/fintech-image.jpg",
+        "description": "Learn about our new student loan features that help you manage your finances better.",
+        "cta_text": "Learn More",
+        "cta_url": "/features/student-loans",
+        "cta_type": "internal",
+        "id": "a71be174-d9ae-4248-99ae-741adb8a79c8",
+        "created_at": "2025-10-01T04:38:56.491282+00:00",
+        "updated_at": "2025-10-01T04:38:56.491285+00:00"
+      },
+      "timestamp": "2025-10-01T04:38:56.495177"
+    },
+    {
+      "test_name": "Story Creation Response",
+      "success": true,
+      "details": "Created story with ID: a71be174-d9ae-4248-99ae-741adb8a79c8",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.495787"
+    },
+    {
+      "test_name": "Create Story (External CTA)",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": {
+        "title": "External Resource Story",
+        "image_url": null,
+        "description": "Check out this external resource for financial education.",
+        "cta_text": "Visit Site",
+        "cta_url": "https://example.com/financial-education",
+        "cta_type": "external",
+        "id": "3cb9c5a5-71bd-4b2f-9864-0164cc293ce6",
+        "created_at": "2025-10-01T04:38:56.530511+00:00",
+        "updated_at": "2025-10-01T04:38:56.530514+00:00"
+      },
+      "timestamp": "2025-10-01T04:38:56.534526"
+    },
+    {
+      "test_name": "Create Invalid Story (Empty Title)",
+      "success": true,
+      "details": "Status: 422 (expected 422)",
+      "response_data": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "title"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.11/v/string_too_short"
+          }
+        ]
+      },
+      "timestamp": "2025-10-01T04:38:56.576195"
+    },
+    {
+      "test_name": "Create Invalid Story (Empty Description)",
+      "success": true,
+      "details": "Status: 422 (expected 422)",
+      "response_data": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "description"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.11/v/string_too_short"
+          }
+        ]
+      },
+      "timestamp": "2025-10-01T04:38:56.614291"
+    },
+    {
+      "test_name": "Create Invalid Story (Empty CTA Text)",
+      "success": true,
+      "details": "Status: 422 (expected 422)",
+      "response_data": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "cta_text"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.11/v/string_too_short"
+          }
+        ]
+      },
+      "timestamp": "2025-10-01T04:38:56.655184"
+    },
+    {
+      "test_name": "Create Invalid Story (Empty CTA URL)",
+      "success": true,
+      "details": "Status: 422 (expected 422)",
+      "response_data": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "cta_url"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.11/v/string_too_short"
+          }
+        ]
+      },
+      "timestamp": "2025-10-01T04:38:56.695965"
+    },
+    {
+      "test_name": "Create Invalid Story (Invalid External URL)",
+      "success": false,
+      "details": "Status: 200 (expected 422), Response: {'title': 'Test', 'image_url': None, 'description': 'Test', 'cta_text': 'Click', 'cta_url': 'invalid-url', 'cta_type': 'external', 'id': 'f66b67c2-8c92-4442-8726-751bc4ba413b', 'created_at': '2025-10-01T04:38:56.731327+00:00', 'updated_at': '2025-10-01T04:38:56.731330+00:00'}",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.735784"
+    },
+    {
+      "test_name": "Create Invalid Story (Invalid Internal Path)",
+      "success": false,
+      "details": "Status: 200 (expected 422), Response: {'title': 'Test', 'image_url': None, 'description': 'Test', 'cta_text': 'Click', 'cta_url': 'invalid-path', 'cta_type': 'internal', 'id': 'df2344fd-ac97-4f34-8305-2dbee4d7e9ae', 'created_at': '2025-10-01T04:38:56.765294+00:00', 'updated_at': '2025-10-01T04:38:56.765297+00:00'}",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.768735"
+    },
+    {
+      "test_name": "Get Stories (With Data)",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": [
+        {
+          "title": "Test",
+          "image_url": null,
+          "description": "Test",
+          "cta_text": "Click",
+          "cta_url": "invalid-path",
+          "cta_type": "internal",
+          "id": "df2344fd-ac97-4f34-8305-2dbee4d7e9ae",
+          "created_at": "2025-10-01T04:38:56.765294+00:00",
+          "updated_at": "2025-10-01T04:38:56.765297+00:00"
+        },
+        {
+          "title": "Test",
+          "image_url": null,
+          "description": "Test",
+          "cta_text": "Click",
+          "cta_url": "invalid-url",
+          "cta_type": "external",
+          "id": "f66b67c2-8c92-4442-8726-751bc4ba413b",
+          "created_at": "2025-10-01T04:38:56.731327+00:00",
+          "updated_at": "2025-10-01T04:38:56.731330+00:00"
+        },
+        {
+          "title": "External Resource Story",
+          "image_url": null,
+          "description": "Check out this external resource for financial education.",
+          "cta_text": "Visit Site",
+          "cta_url": "https://example.com/financial-education",
+          "cta_type": "external",
+          "id": "3cb9c5a5-71bd-4b2f-9864-0164cc293ce6",
+          "created_at": "2025-10-01T04:38:56.530511+00:00",
+          "updated_at": "2025-10-01T04:38:56.530514+00:00"
+        },
+        {
+          "title": "Test Story for Fintech Features",
+          "image_url": "https://example.com/fintech-image.jpg",
+          "description": "Learn about our new student loan features that help you manage your finances better.",
+          "cta_text": "Learn More",
+          "cta_url": "/features/student-loans",
+          "cta_type": "internal",
+          "id": "a71be174-d9ae-4248-99ae-741adb8a79c8",
+          "created_at": "2025-10-01T04:38:56.491282+00:00",
+          "updated_at": "2025-10-01T04:38:56.491285+00:00"
+        },
+        {
+          "title": "Mobile Banking Update",
+          "image_url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80",
+          "description": "Experience our new mobile banking interface with enhanced security features and improved user experience.",
+          "cta_text": "Download App",
+          "cta_url": "https://app.webpe.com/download",
+          "cta_type": "internal",
+          "id": "becf03a5-8232-4e86-94cc-eed9da028101",
+          "created_at": "2025-10-01T04:37:15.262938+00:00",
+          "updated_at": "2025-10-01T04:37:15.262942+00:00"
+        },
+        {
+          "title": "Financial Literacy Resources",
+          "image_url": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          "description": "Access our comprehensive financial literacy guide to make better decisions about your student loans and financial future.",
+          "cta_text": "Learn More",
+          "cta_url": "https://example.com/financial-guide",
+          "cta_type": "external",
+          "id": "bb47d6c0-2c54-4117-8b81-9e626a3d7cec",
+          "created_at": "2025-10-01T04:35:17.469574+00:00",
+          "updated_at": "2025-10-01T04:35:17.469578+00:00"
+        },
+        {
+          "title": "New Student Loan Feature",
+          "image_url": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2026&q=80",
+          "description": "Discover our new instant loan approval system that gets you funded faster than ever before. Apply now and get approved within minutes!",
+          "cta_text": "Apply Now",
+          "cta_url": "/apply",
+          "cta_type": "internal",
+          "id": "dc39fa10-ea45-45d7-b328-74518ea18ef1",
+          "created_at": "2025-10-01T04:35:10.398557+00:00",
+          "updated_at": "2025-10-01T04:35:10.398560+00:00"
+        }
+      ],
+      "timestamp": "2025-10-01T04:38:56.809487"
+    },
+    {
+      "test_name": "Stories List Populated",
+      "success": true,
+      "details": "Found 7 stories",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.810094"
+    },
+    {
+      "test_name": "Story Structure Validation",
+      "success": true,
+      "details": "All required fields present",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.810114"
+    },
+    {
+      "test_name": "Get Story by ID",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": {
+        "title": "Test Story for Fintech Features",
+        "image_url": "https://example.com/fintech-image.jpg",
+        "description": "Learn about our new student loan features that help you manage your finances better.",
+        "cta_text": "Learn More",
+        "cta_url": "/features/student-loans",
+        "cta_type": "internal",
+        "id": "a71be174-d9ae-4248-99ae-741adb8a79c8",
+        "created_at": "2025-10-01T04:38:56.491282+00:00",
+        "updated_at": "2025-10-01T04:38:56.491285+00:00"
+      },
+      "timestamp": "2025-10-01T04:38:56.845938"
+    },
+    {
+      "test_name": "Story ID Match",
+      "success": true,
+      "details": "Retrieved correct story: a71be174-d9ae-4248-99ae-741adb8a79c8",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.846526"
+    },
+    {
+      "test_name": "Update Story",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": {
+        "title": "Updated Test Story Title",
+        "image_url": "https://example.com/fintech-image.jpg",
+        "description": "This story has been updated with new information about our fintech services.",
+        "cta_text": "Learn More",
+        "cta_url": "/features/student-loans",
+        "cta_type": "internal",
+        "id": "a71be174-d9ae-4248-99ae-741adb8a79c8",
+        "created_at": "2025-10-01T04:38:56.491282+00:00",
+        "updated_at": "2025-10-01T04:38:56.879915+00:00"
+      },
+      "timestamp": "2025-10-01T04:38:56.884106"
+    },
+    {
+      "test_name": "Story Update Verification",
+      "success": true,
+      "details": "Title updated correctly",
+      "response_data": null,
+      "timestamp": "2025-10-01T04:38:56.884713"
+    },
+    {
+      "test_name": "Delete Story",
+      "success": true,
+      "details": "Status: 200 (expected 200)",
+      "response_data": {
+        "message": "Story deleted successfully"
+      },
+      "timestamp": "2025-10-01T04:38:56.961090"
+    },
+    {
+      "test_name": "Verify Story Deletion",
+      "success": true,
+      "details": "Status: 404 (expected 404)",
+      "response_data": {
+        "detail": "Story not found"
+      },
+      "timestamp": "2025-10-01T04:38:57.007517"
+    },
+    {
+      "test_name": "Get Non-existent Story",
+      "success": true,
+      "details": "Status: 404 (expected 404)",
+      "response_data": {
+        "detail": "Story not found"
+      },
+      "timestamp": "2025-10-01T04:38:57.042533"
+    },
+    {
+      "test_name": "Update Non-existent Story",
+      "success": true,
+      "details": "Status: 404 (expected 404)",
+      "response_data": {
+        "detail": "Story not found"
+      },
+      "timestamp": "2025-10-01T04:38:57.080420"
+    },
+    {
+      "test_name": "Delete Non-existent Story",
+      "success": true,
+      "details": "Status: 404 (expected 404)",
+      "response_data": {
+        "detail": "Story not found"
+      },
+      "timestamp": "2025-10-01T04:38:57.113590"
+    }
+  ],
+  "created_story_ids": [
+    "a71be174-d9ae-4248-99ae-741adb8a79c8",
+    "3cb9c5a5-71bd-4b2f-9864-0164cc293ce6"
+  ]
+}
